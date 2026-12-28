@@ -23,6 +23,11 @@ the JSON entries for each of these pull requests, from which it will extract
 the title, user and body of the pull request, which will be printed on `stdout`
 in markdown.
 
+Each number is queried once. If GitHub returns 404 for a pull request,
+the script reports the skipped URL on `stderr` and continues with the next
+entry. Check the repository and authentication settings if expected entries
+are missing. Other HTTP errors still stop the script.
+
 ## Command-line options
 
 - `--tag=XX`:
